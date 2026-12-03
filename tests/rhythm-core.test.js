@@ -7,7 +7,10 @@ test('단어 묶음: 18개, 난이도별 개수, 같은 단어는 같은 그림'
   assert.equal(C.WORD_SETS.length,18);
   const count=d=>C.WORD_SETS.filter(s=>s.difficulty===d).length;
   assert.deepEqual(C.DIFFS.map(count),[4,4,4,6]);
-  assert.deepEqual(C.DIFFS.map(d=>C.WORD_SETS.find(s=>s.difficulty===d).words.length),[2,3,4,4]);
+  assert.deepEqual(C.DIFFS.map(d=>C.WORD_SETS.find(s=>s.difficulty===d).words.length),[4,4,4,4]);
+  const syl=d=>[...new Set(C.WORD_SETS.filter(s=>s.difficulty===d).flatMap(s=>s.words.map(w=>w.text.length)))];
+  assert.deepEqual(syl('easy'),[1]);      // 쉬움: 한 음절
+  assert.deepEqual(syl('normal'),[2]);    // 보통: 두 음절
   const seen={};
   for(const s of C.WORD_SETS) for(const w of s.words){
     assert.ok(w.text&&w.emoji);

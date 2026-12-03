@@ -45,7 +45,7 @@
 .rg-card{background:var(--cream);color:var(--ink);border-radius:36px;border:12px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
   transition:transform .07s,opacity .07s,border-color .07s;min-height:0}
 .rg-card .em{font-size:172px;line-height:1.12}
-.rg-card .tx{font-family:var(--display);font-weight:800;font-size:74px;line-height:.9}
+.rg-card .tx{font-family:var(--display);font-weight:800;font-size:60px;line-height:1}
 .rg-play.notext .rg-card .em{font-size:200px}
 .rg-card.hid{background:rgba(255,240,196,.2)}
 .rg-card.hid>*{visibility:hidden}
