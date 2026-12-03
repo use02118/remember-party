@@ -81,3 +81,12 @@
 .rg-pick-top i{width:62px;height:62px;font-size:36px;flex:none}
 .rg-pick-top b{font-size:56px;white-space:nowrap}
 .rg-pts{font-size:36px;padding:14px 18px 7px}
+
+/* 난이도 선택 — 단어는 숨기고 난이도·점수만 */
+.rg-pick-top{justify-content:center;gap:18px;padding:34px 24px 24px}
+.rg-pick-top b{font-size:80px}
+.rg-pick-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.rg-pick-mid em{font-style:normal;font-size:64px;line-height:1.2;letter-spacing:4px}
+.rg-pick-mid b{font-family:var(--display);font-weight:800;font-size:190px;line-height:1.05;color:var(--magenta)}
+.rg-pick-mid small{font-size:28px;color:#4b4f8f}
+.rg-pick-foot{font-size:28px}
