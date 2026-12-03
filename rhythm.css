@@ -1,0 +1,73 @@
+/* ============================================================
+   8박자 단어 리듬 게임 — 1920×1080 stage 기준 (문제 선택 · 플레이)
+   색·폰트 토큰은 index.html 의 :root 를 그대로 씁니다.
+   ============================================================ */
+#rhythm{background:var(--indigo)}
+.rg-view{position:absolute!important;inset:0;display:flex;flex-direction:column;padding:44px 64px 56px;overflow:hidden}
+.rg-strip{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:64px;line-height:1;white-space:nowrap;
+  background:var(--cream);color:var(--orange);padding:22px 44px 8px;transform:rotate(-1.5deg)}
+.rg-strip.big{font-size:104px;padding:30px 60px 10px}
+.rg-sub{font-size:28px;margin-top:22px;color:var(--ink)}
+.rg-hint{position:absolute;right:40px;bottom:16px;display:flex;gap:22px;font-size:19px;color:inherit;opacity:.85;z-index:6}
+.rg-hint kbd{font-family:var(--display);font-weight:700;font-size:17px;background:var(--paper);color:var(--ink);border-radius:8px;padding:3px 10px 1px;margin-right:8px}
+
+/* ---------- 1. 문제 선택 ---------- */
+.rg-select{background:var(--lav);color:var(--ink)}
+.rg-head{display:flex;justify-content:space-between;align-items:center}
+.rg-picks{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:34px 0 34px;min-height:0}
+.rg-pick{position:relative;border:0;border-radius:40px;background:var(--cream);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 14px 0 #B573D0;transition:transform .15s,box-shadow .15s;text-align:center;padding:0}
+.rg-pick:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 22px 0 #B573D0}
+.rg-pick:active{transform:translateY(8px);box-shadow:0 6px 0 #B573D0}
+.rg-pick:focus-visible{outline:6px solid var(--ink);outline-offset:4px}
+.rg-pick-top{display:flex;align-items:center;gap:18px;padding:26px 30px 18px;font-family:var(--display)}
+.rg-pick-top i{font-style:normal;font-weight:800;font-size:44px;width:80px;height:80px;border-radius:50%;background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;padding-top:6px}
+.rg-pick-top b{font-weight:800;font-size:64px;line-height:1;padding-top:8px}
+.rg-pick.d-easy .rg-pick-top{background:var(--yellow)}
+.rg-pick.d-normal .rg-pick-top{background:var(--pink)}
+.rg-pick.d-hard .rg-pick-top{background:var(--orange);color:var(--cream)}
+.rg-pick.d-expert .rg-pick-top{background:var(--indigo);color:var(--cream)}
+.rg-pick-words{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:22px 10px;padding:20px 24px}
+.rg-pick-words.n3 .rg-w:first-child{grid-column:1 / 3}
+.rg-pick-words .rg-w{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rg-pick-words i{font-style:normal;font-size:118px;line-height:1.1}
+.rg-pick-words b{font-family:var(--display);font-weight:800;font-size:58px;line-height:1}
+.rg-pick-foot{font-size:24px;padding:0 0 26px;color:#4b4f8f}
+
+/* ---------- 3. 플레이 ---------- */
+.rg-play{background:var(--indigo-deep);color:var(--cream);padding:30px 56px 44px;transition:background .08s}
+.rg-play.seg-prep{background:var(--indigo)}
+.rg-play.seg-speak{background:var(--orange)}
+.rg-play-top{display:flex;justify-content:space-between;align-items:center;flex:none;height:92px}
+.rg-who{display:flex;align-items:baseline;gap:22px}
+.rg-who b{font-family:var(--display);font-weight:800;font-size:60px;line-height:1;background:var(--cream);color:var(--magenta);padding:18px 34px 6px;transform:rotate(-1.5deg)}
+.rg-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:26px;padding:26px 30px 22px;min-height:0}
+.rg-card{background:var(--cream);color:var(--ink);border-radius:36px;border:12px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .07s,opacity .07s,border-color .07s;min-height:0}
+.rg-card .em{font-size:172px;line-height:1.12}
+.rg-card .tx{font-family:var(--display);font-weight:800;font-size:74px;line-height:.9}
+.rg-play.notext .rg-card .em{font-size:200px}
+.rg-card.hid{background:rgba(255,240,196,.2)}
+.rg-card.hid>*{visibility:hidden}
+.rg-card.past{opacity:.35}
+.rg-card.on{transform:scale(1.1);border-color:var(--ink);z-index:2;box-shadow:0 14px 0 rgba(43,47,122,.45)}
+.rg-play-bot{flex:none;height:128px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.rg-segpill{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;padding:20px 44px 12px;border-radius:999px;background:var(--pink);color:var(--ink)}
+.rg-play.seg-speak .rg-segpill{background:var(--cream);color:var(--orange-deep)}
+.rg-play.seg-wait .rg-segpill,.rg-play.seg-count .rg-segpill,.rg-play.seg-done .rg-segpill{visibility:hidden}
+.rg-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4;
+  font-family:var(--display);font-weight:800;font-size:420px;line-height:1;color:var(--yellow)}
+.rg-count.pop{animation:rgPop .25s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rgPop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
+.rg-play .rg-hint{bottom:8px;font-size:16px;opacity:.7}
+.rg-play .rg-hint kbd{font-size:15px}
+.rg-round{display:flex;align-items:center;gap:22px;font-family:var(--display);font-weight:800;font-size:40px}
+.rg-dots{display:flex;gap:12px}
+.rg-dots i{width:34px;height:34px;border-radius:50%;background:rgba(255,240,196,.25);transition:transform .08s}
+.rg-dots i.past{background:rgba(255,240,196,.6)}
+.rg-dots i.cur{background:var(--cream);transform:scale(1.3)}
+.rg-legend{display:flex;gap:30px}
+.rg-legend .rg-w{display:flex;align-items:center;gap:10px}
+.rg-legend i{font-style:normal;font-size:54px;line-height:1}
+.rg-legend b{font-family:var(--display);font-weight:700;font-size:46px;line-height:1;padding-top:8px}
+.rg-hint em{font-style:normal}

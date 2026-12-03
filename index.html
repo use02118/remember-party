@@ -87,6 +87,7 @@ button{font-family:inherit;color:inherit}
    ============================================================ */
 #landing{background:var(--indigo)}
 .cta-corner{position:absolute!important;top:60px;right:70px;z-index:20}
+.fs-corner{position:absolute!important;top:66px;left:70px;z-index:20}
 .title-block{position:absolute!important;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);z-index:10;text-align:center}
 .strip{display:inline-block;font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap}
 .strip.a{background:var(--cream);color:var(--orange);font-size:150px;padding:34px 70px 14px;margin-left:-220px}
@@ -109,107 +110,24 @@ button{font-family:inherit;color:inherit}
 .hub-top{display:flex;justify-content:space-between;align-items:center}
 .hub-title{font-family:var(--display);font-weight:800;font-size:92px;line-height:1;color:var(--ink);background:var(--pink);padding:26px 50px 8px;transform:rotate(-2deg);margin-left:-10px}
 .hub-sub{margin:34px 0 30px;font-size:26px;color:var(--ink)}
-.hub-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.gcard{position:relative;text-align:left;cursor:pointer;border:0;border-radius:36px;background:var(--cream);padding:44px 44px 40px;
+.hub-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.gcard{position:relative;text-align:left;cursor:pointer;border:0;border-radius:36px;background:var(--cream);padding:28px 28px 30px;
   display:flex;flex-direction:column;box-shadow:0 14px 0 var(--yellow-deep);transition:transform .15s,box-shadow .15s}
 .gcard:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 22px 0 var(--yellow-deep)}
 .gcard:active{transform:translateY(8px);box-shadow:0 6px 0 var(--yellow-deep)}
 .gcard:focus-visible{outline:6px solid var(--ink);outline-offset:4px}
-.gcard .art{height:300px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:150px;line-height:1;overflow:hidden;position:relative}
+.gcard .art{height:280px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:130px;line-height:1;overflow:hidden;position:relative}
 .gcard .art svg{position:absolute;width:150px;height:150px;opacity:.9}
 .gcard .art span{position:relative;z-index:2}
-.gcard h3{font-family:var(--display);font-weight:800;font-size:54px;line-height:1.05;margin-top:34px;color:var(--ink)}
-.gcard p{font-size:23px;line-height:1.5;margin-top:10px;color:#4b4f8f;flex:1}
+.gcard h3{font-family:var(--display);font-weight:800;font-size:42px;line-height:1.1;margin-top:28px;color:var(--ink);word-break:keep-all}
+.gcard p{font-size:22px;line-height:1.5;margin-top:12px;color:#4b4f8f;flex:1;word-break:keep-all}
+.gcard .go{font-size:21px;padding:13px 22px 10px}
 .gcard .go{align-self:flex-start;margin-top:22px}
-.gcard.soon{cursor:default;background:transparent;box-shadow:none;border:5px dashed rgba(43,47,122,.35)}
-.gcard.soon:hover{transform:none}
-.gcard.soon .art{background:rgba(255,240,196,.5)}
-.gcard.soon h3,.gcard.soon p{opacity:.6}
 
-/* ============================================================
-   SCREEN 3 — MANITTO (card draw)
-   ============================================================ */
-#manitto{background:var(--lav);display:flex;flex-direction:column}
-.game-top{display:flex;justify-content:space-between;align-items:center;padding:40px 60px 0;gap:18px}
-.game-top h2{font-family:var(--display);font-weight:800;font-size:60px;line-height:1;white-space:nowrap;color:var(--ink);background:var(--cream);padding:20px 40px 6px;transform:rotate(-2deg)}
-.game-top h2 em{color:var(--orange);font-style:normal}
 .top-actions{display:flex;gap:16px;align-items:center}
-.game-body{flex:1;padding:26px 60px 36px;display:flex;flex-direction:column;overflow:hidden}
-.draw-instr{text-align:center;font-size:24px;margin-bottom:22px;color:var(--ink);flex:none}
-.draw-instr b{font-family:var(--display);font-weight:800;color:var(--magenta)}
-.card-grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:18px}
-.mcard{position:relative;border:0;border-radius:24px;cursor:pointer;background:var(--cream);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  box-shadow:0 8px 0 #B573D0;transition:transform .12s,box-shadow .12s,background .15s;overflow:hidden;user-select:none}
-.mcard:hover{transform:translateY(-5px) rotate(-1.2deg);box-shadow:0 13px 0 #B573D0}
-.mcard:active{transform:translateY(6px);box-shadow:0 2px 0 #B573D0}
-.mcard .num{position:absolute;top:12px;left:16px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--lav)}
-.mcard .ic{font-size:46px;line-height:1}
-.mcard .nick{font-family:var(--display);font-weight:800;font-size:36px;color:var(--ink);text-align:center;padding:0 8px;line-height:1.1}
-.mcard .act{font-size:16px;color:var(--magenta);font-family:var(--display);font-weight:700}
-.mcard.done{background:var(--yellow)}
-.mcard.done .num{color:var(--orange-deep)}
-.mcard.done .act{color:var(--ink)}
-.mcard .check{position:absolute;top:10px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--paper);
-  font-size:20px;font-weight:700;display:none;align-items:center;justify-content:center}
-.mcard.done .check{display:flex}
-.progress{flex:none;text-align:center;margin-top:22px;font-family:var(--display);font-weight:700;font-size:24px;color:var(--ink)}
-.progress b{color:var(--magenta);font-size:30px}
-
-/* ---- modals ---- */
-.modal{position:absolute!important;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(43,47,122,.72);animation:fadeIn .25s ease both}
-.modal[hidden]{display:none!important}
-.reveal-box{position:relative;width:760px;background:var(--cream);border-radius:40px;padding:60px 50px 50px;text-align:center;animation:pop .4s cubic-bezier(.2,1.4,.3,1) both}
-@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-.reveal-box .who{font-size:28px;color:var(--ink)}
-.reveal-box .who em{font-family:var(--display);font-weight:800;font-style:normal;color:var(--orange);font-size:34px}
-.reveal-box .arrow-down{font-size:24px;color:var(--lav);margin:14px 0}
-.reveal-name{font-family:var(--display);font-weight:800;font-size:120px;line-height:1.05;color:var(--indigo);min-height:1.05em;word-break:keep-all}
-.reveal-name.spin{color:var(--lav)}
-.reveal-name.settle{animation:settle .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes settle{0%{transform:scale(.7);opacity:.2}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-.reveal-tag{margin-top:14px;font-size:20px;color:#4b4f8f;min-height:1.4em}
-.reveal-tag b{color:var(--magenta)}
-.reveal-actions{margin-top:30px;display:flex;gap:14px;justify-content:center}
-.results-box{position:relative;width:1360px;max-height:88%;background:var(--cream);border-radius:40px;padding:46px 50px 40px;animation:pop .35s cubic-bezier(.2,1.2,.3,1) both;display:flex;flex-direction:column}
-.results-box h3{font-family:var(--display);font-weight:800;font-size:44px;color:var(--ink);text-align:center}
-.results-box h3 em{color:var(--orange);font-style:normal}
-.results-box .sub{text-align:center;color:#4b4f8f;font-size:20px;margin:6px 0 24px}
-.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;overflow-y:auto}
-.rrow{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:16px;padding:14px 20px;font-family:var(--display);font-weight:700}
-.rrow .rf{font-size:24px;color:var(--ink)}
-.rrow .ra{color:var(--orange);font-size:22px}
-.rrow .rt{font-size:26px;color:var(--magenta);filter:blur(9px);transition:filter .3s;cursor:pointer}
-.rrow .rt.show,.rrow:hover .rt{filter:blur(0)}
-.results-foot{margin-top:28px;display:flex;gap:16px;justify-content:center;align-items:center}
-.results-note{text-align:center;font-size:18px;color:#4b4f8f;margin-top:18px}
-#confetti{position:absolute!important;inset:0;z-index:80;pointer-events:none;display:none}
-
-/* ============================================================
-   SCREEN 4 — PLAY (full-screen game shell)
-   layout: top bar / board / action bar
-   ============================================================ */
-#play{background:var(--orange);display:flex;flex-direction:column;padding:36px 56px 44px}
-.play-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none}
-.play-top .left,.play-top .right{display:flex;align-items:center;gap:16px;flex:1}
-.play-top .right{justify-content:flex-end}
-.play-title{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;color:var(--magenta);background:var(--cream);padding:18px 44px 6px;transform:rotate(-1.5deg);white-space:nowrap}
-.play-round{background:var(--pink);font-size:26px}
-.play-board{flex:1;margin:34px 0 34px;background:var(--cream);border-radius:44px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;min-height:0}
-.play-board .tag{position:absolute;top:30px;left:36px;background:var(--lav)}
-.board-inner{padding:40px 80px;max-width:1500px}
-.board-inner h4{font-family:var(--display);font-weight:800;font-size:110px;line-height:1.1;color:var(--indigo)}
-.board-inner p{font-size:32px;line-height:1.5;color:#4b4f8f;margin-top:16px}
-.board-inner.bump{animation:settle .35s cubic-bezier(.2,1.4,.4,1) both}
-.play-actions{flex:none;display:flex;justify-content:center;gap:28px}
-.play-actions .btn{font-size:40px;padding:30px 64px 24px;border-radius:28px;min-width:300px}
-.play-intro{position:absolute!important;inset:0;z-index:40;background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
-.play-intro[hidden]{display:none!important}
-.play-intro .strip{background:var(--cream);color:var(--orange);font-size:140px;padding:36px 80px 12px;transform:rotate(-3deg)}
-.play-intro p{font-size:30px;color:var(--cream);max-width:1000px;line-height:1.5}
-.play-intro .row{display:flex;gap:24px;margin-top:10px}
-.play-intro .btn{font-size:44px;padding:32px 80px 26px}
 </style>
+<link rel="stylesheet" href="rhythm.css">
+<link rel="stylesheet" href="party-games.css">
 </head>
 <body>
 <!-- shared SVG shapes (starbursts are generated in JS) -->
@@ -233,6 +151,7 @@ button{font-family:inherit;color:inherit}
       <svg class="deco wob" style="left:120px;top:430px;width:90px;height:90px;color:var(--orange)"><use href="#burst12"/></svg>
       <svg class="ball" id="ball" viewBox="0 0 200 200" aria-hidden="true"></svg>
 
+      <button class="btn sm cream fs-corner" data-fs>⛶ 전체화면</button>
       <button class="btn yellow cta-corner" id="goHub">게임하러 가기 →</button>
       <div class="title-block">
         <div class="strip a">REmember</div>
@@ -255,98 +174,32 @@ button{font-family:inherit;color:inherit}
       <svg class="deco" style="left:700px;top:70px;width:120px;height:52px;color:var(--indigo)"><use href="#squig"/></svg>
       <div class="hub-top">
         <h2 class="hub-title">오늘의 게임</h2>
-        <button class="btn sm cream" data-go="landing">← 처음으로</button>
+        <div class="top-actions">
+          <button class="btn sm indigo" data-fs>⛶ 전체화면</button>
+          <button class="btn sm cream" data-go="landing">← 처음으로</button>
+        </div>
       </div>
       <p class="hub-sub">카드를 눌러 게임을 시작하세요. 파티게임은 전체화면으로 진행됩니다.</p>
       <div class="hub-grid" id="hubGrid"></div>
     </section>
 
-    <!-- ===================== SCREEN 3 : MANITTO ===================== -->
-    <section class="screen" id="manitto" hidden>
-      <div class="game-top">
-        <h2>마니또 <em>뽑기</em></h2>
-        <div class="top-actions">
-          <button class="btn sm yellow" id="resultsBtn">전체 결과 보기</button>
-          <button class="btn sm" id="resetBtn">↺ 랜덤 초기화</button>
-          <button class="btn sm cream" data-go="hub">← 게임 목록</button>
-        </div>
-      </div>
-      <div class="game-body">
-        <p class="draw-instr">자신의 카드를 눌러 <b>마니또</b>를 확인하세요 · 결과는 비밀로 지켜주세요! 🤫</p>
-        <div class="card-grid" id="cardGrid"></div>
-        <div class="progress" id="progress"></div>
-      </div>
+    <!-- ===================== 팀 짜기 · 딱 10초 · 3초 순발력 · 탁구 컵스 (party-games.js 가 그립니다) ===================== -->
+    <section class="screen" id="teams" hidden></section>
+    <section class="screen" id="ten" hidden></section>
+    <section class="screen" id="quick" hidden></section>
+    <section class="screen" id="cups" hidden></section>
 
-      <div class="modal" id="revealModal" hidden>
-        <div class="reveal-box">
-          <div class="who" id="revealWho"></div>
-          <div class="arrow-down">▼</div>
-          <div class="reveal-name" id="revealName">???</div>
-          <div class="reveal-tag" id="revealTag"></div>
-          <div class="reveal-actions"><button class="btn" id="revealClose">확인했어요 ✓</button></div>
-        </div>
-      </div>
-
-      <div class="modal" id="resultsModal" hidden>
-        <div class="results-box">
-          <h3>오늘의 <em>마니또</em> 전체 결과</h3>
-          <p class="sub">기본은 가려져 있어요 — 칸에 마우스를 올리거나, 아래 버튼으로 한 번에 공개</p>
-          <div class="results-grid" id="resultsGrid"></div>
-          <div class="results-foot">
-            <button class="btn sm yellow" id="toggleBlurBtn">👁 전체 공개</button>
-            <button class="btn sm cream" id="resultsClose">닫기</button>
-          </div>
-          <p class="results-note">A → B 는 "A의 마니또가 B" 라는 뜻이에요.</p>
-        </div>
-      </div>
-      <canvas id="confetti"></canvas>
-    </section>
-
-    <!-- ===================== SCREEN 4 : PLAY (full-screen shell) ===================== -->
-    <section class="screen" id="play" hidden>
-      <div class="play-top">
-        <div class="left">
-          <button class="btn sm cream" id="playExit">✕ 나가기</button>
-        </div>
-        <h2 class="play-title" id="playTitle">파티게임</h2>
-        <div class="right">
-          <span class="pill play-round" id="playRound">ROUND 1 / 5</span>
-          <button class="btn sm indigo" id="playFs">⛶ 전체화면</button>
-        </div>
-      </div>
-
-      <div class="play-board">
-        <span class="pill tag" id="playTag">GAME BOARD</span>
-        <div class="board-inner" id="playBoard"></div>
-      </div>
-
-      <div class="play-actions" id="playActions"></div>
-
-      <div class="play-intro" id="playIntro" hidden>
-        <svg class="deco spin" style="left:220px;top:160px;width:170px;height:170px;color:var(--yellow)"><use href="#burst12"/></svg>
-        <svg class="deco spin" style="right:240px;bottom:170px;width:200px;height:200px;color:var(--orange)"><use href="#burst8"/></svg>
-        <svg class="deco" style="right:380px;top:200px;width:140px;height:60px;color:var(--pink)"><use href="#squig"/></svg>
-        <div class="strip" id="introTitle">파티게임</div>
-        <p id="introDesc"></p>
-        <div class="row">
-          <button class="btn cream" id="introBack">← 게임 목록</button>
-          <button class="btn yellow" id="introStart">시작!</button>
-        </div>
-      </div>
-    </section>
+    <!-- ===================== 8박자 단어 리듬 게임 (rhythm.js 가 그립니다) ===================== -->
+    <section class="screen" id="rhythm" hidden></section>
 
   </div>
 </div>
 
 <script>
 /* ============================================================
-   MEMBERS — 닉네임은 이 배열만 교체하세요
+   MEMBERS — 팀 짜기 인원 (운영진 맹고·최후·햄·알라 제외). 이 배열만 교체하세요
    ============================================================ */
-const MEMBERS = [
-  '최후','맹고','알라','햄','때지','린성','소마','스토미','애빙',
-  '오진','온도','텨니','파이','호두파이','홍재','훈','희주'
-];
-const ICONS = ['🍹','🕺','💃','🪩','🌴','🔥','🎲','🧩','⭐','🍉','🎧','🌙','🍸','✨','🦩','🎉','🌺'];
+const MEMBERS = ['애빙','파이','희주','린성','텨니921','훈','소마','서양','온도','스토미','오진','조청우','호락'];
 const PALETTE = ['#FA6A1C','#FCC330','#F29AF0','#4A55B5','#A6226C','#CF8FE8','#FFF7DE'];
 
 /* ============================================================
@@ -400,206 +253,41 @@ const FS={
   off(){ const f=document.exitFullscreen||document.webkitExitFullscreen; if(f&&FS.active()){ try{ const p=f.call(document); if(p&&p.catch)p.catch(()=>{}); }catch(e){} } },
   active(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
 };
+/* any [data-fs] button toggles full screen and keeps its label in sync */
+(function(){
+  const btns=[...document.querySelectorAll('[data-fs]')];
+  const sync=()=>btns.forEach(b=>b.textContent=FS.active()?'⛶ 전체화면 끄기':'⛶ 전체화면');
+  btns.forEach(b=>b.addEventListener('click',()=>FS.active()?FS.off():FS.on()));
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+})();
 
 /* ============================================================
-   GAMES — 게임 목록. 새 게임은 여기에 추가하세요.
-   screen: 전용 화면 id 로 이동 (예: 마니또)
-   play:   전체화면 게임 틀에서 실행되는 게임 정의
-     rounds   총 라운드 수
-     buttons  하단 버튼 [{id,label,tone}]  tone: orange|yellow|pink|cream|indigo
-     onStart(api)        게임 시작 시
-     onButton(id, api)   버튼 클릭 시
-     api: { round, rounds, setRound(n), setBoard(title, text), setTag(text) }
+   GAMES — 게임 목록. open 은 전용 스크립트(rhythm.js / party-games.js)의 화면을 엽니다.
    ============================================================ */
 const GAMES=[
-  { id:'manitto', title:'마니또 뽑기', desc:'내 카드를 눌러 오늘의 마니또를 확인해요.', emoji:'🎁', bg:'var(--pink)', burst:'var(--yellow)', screen:'manitto' },
-  { id:'party', title:'파티게임', desc:'어떤 게임을 할지는 아직 미정! 지금은 전체화면 게임 틀만 준비되어 있어요.', emoji:'🪩', bg:'var(--indigo)', burst:'var(--orange)',
-    play:{
-      rounds:5,
-      buttons:[
-        {id:'prev',  label:'◀ 이전',  tone:'cream'},
-        {id:'action',label:'버튼',    tone:'yellow'},
-        {id:'next',  label:'다음 ▶',  tone:'indigo'}
-      ],
-      onStart(api){ api.setBoard('게임 화면','이 영역에 게임 내용이 표시됩니다. 아래 버튼을 눌러 보세요.'); },
-      onButton(id,api){
-        if(id==='next'){ if(api.round<api.rounds){ api.setRound(api.round+1); api.setBoard('ROUND '+api.round,'다음 라운드로 넘어왔어요.'); } else api.setBoard('끝!','마지막 라운드입니다.'); }
-        else if(id==='prev'){ if(api.round>1) api.setRound(api.round-1); api.setBoard('ROUND '+api.round,'이전 라운드로 돌아왔어요.'); }
-        else api.setBoard('클릭!','「버튼」이 눌렸어요. 게임이 정해지면 여기에 동작을 연결하면 됩니다.');
-      }
-    }
-  },
-  { id:'soon', title:'Coming Soon', desc:'다음 게임이 들어올 자리예요.', emoji:'✨', soon:true }
+  { title:'팀 짜기', desc:'13명을 세 팀으로 랜덤하게! 1팀 5명, 2·3팀 4명.', emoji:'🎲', bg:'var(--pink)', burst:'var(--yellow)', open:()=>Party.open('teams') },
+  { title:'8박자 단어 리듬', desc:'문제를 고르고, 비트에 맞춰 8칸의 단어를 말해요.', emoji:'🥁', bg:'var(--indigo)', burst:'var(--orange)', fs:true, open:()=>Rhythm.open() },
+  { title:'딱 10초', desc:'안 보이는 스톱워치를 목표 시간에 딱 맞춰 멈춰요.', emoji:'⏱️', bg:'var(--orange)', burst:'var(--yellow)', fs:true, open:()=>Party.open('ten') },
+  { title:'3초 순발력', desc:'제시어가 뜨면 3초 안에 정답을 외쳐요.', emoji:'⚡', bg:'var(--lav)', burst:'var(--cream)', fs:true, open:()=>Party.open('quick') },
+  { title:'탁구 컵스', desc:'탁구공으로 컵을 쓰러트리고 넣는 오프라인 게임.', emoji:'🏓', bg:'var(--sky)', burst:'var(--pink)', fs:true, open:()=>Party.open('cups') }
 ];
-
-/* ---- hub ---- */
 (function(){
   const grid=document.getElementById('hubGrid');
   GAMES.forEach(g=>{
-    const c=document.createElement(g.soon?'div':'button');
-    c.className='gcard'+(g.soon?' soon':'');
-    c.innerHTML=
-      '<div class="art" style="background:'+(g.bg||'')+'">'+
-        (g.soon?'':'<svg class="deco spin" style="color:'+g.burst+';width:260px;height:260px"><use href="#burst12"/></svg>')+
-        '<span>'+g.emoji+'</span></div>'+
-      '<h3>'+g.title+'</h3><p>'+g.desc+'</p>'+
-      (g.soon?'':'<span class="pill go">'+(g.play?'전체화면으로 시작 →':'시작하기 →')+'</span>');
-    if(!g.soon) c.addEventListener('click',()=>{ if(g.play) Play.open(g); else go(g.screen); });
+    const c=document.createElement('button');
+    c.className='gcard';
+    c.innerHTML='<div class="art" style="background:'+g.bg+'"><svg class="deco spin" style="color:'+g.burst+';width:240px;height:240px"><use href="#burst12"/></svg><span>'+g.emoji+'</span></div>'+
+      '<h3>'+g.title+'</h3><p>'+g.desc+'</p><span class="pill go">'+(g.fs?'전체화면으로 시작 →':'시작하기 →')+'</span>';
+    c.addEventListener('click',g.open);
     grid.appendChild(c);
   });
 })();
-
-/* ============================================================
-   PLAY — full-screen game shell
-   ============================================================ */
-const Play=(function(){
-  const $=id=>document.getElementById(id);
-  const title=$('playTitle'), round=$('playRound'), board=$('playBoard'), tag=$('playTag'), actions=$('playActions');
-  const intro=$('playIntro'), introTitle=$('introTitle'), introDesc=$('introDesc'), fsBtn=$('playFs');
-  let game=null;
-  const api={
-    round:1, rounds:1,
-    setRound(n){ api.round=Math.max(1,Math.min(api.rounds,n)); round.textContent='ROUND '+api.round+' / '+api.rounds; },
-    setBoard(h,t){ board.innerHTML='<h4></h4><p></p>'; board.firstChild.textContent=h; board.lastChild.textContent=t||'';
-      board.classList.remove('bump'); void board.offsetWidth; board.classList.add('bump'); },
-    setTag(t){ tag.textContent=t; }
-  };
-  function open(g){
-    game=g; const def=g.play;
-    title.textContent=g.title; introTitle.textContent=g.title; introDesc.textContent=g.desc;
-    api.rounds=def.rounds||1; api.setRound(1); api.setTag('GAME BOARD'); api.setBoard('','');
-    actions.innerHTML='';
-    (def.buttons||[]).forEach(b=>{
-      const el=document.createElement('button'); el.className='btn '+(b.tone||''); el.textContent=b.label;
-      el.addEventListener('click',()=>def.onButton&&def.onButton(b.id,api));
-      actions.appendChild(el);
-    });
-    intro.hidden=false; go('play'); FS.on();
-  }
-  function start(){ intro.hidden=true; FS.on(); if(game.play.onStart) game.play.onStart(api); }
-  function exit(){ FS.off(); game=null; go('hub'); }
-  function syncFs(){ fsBtn.textContent=FS.active()?'⛶ 전체화면 끄기':'⛶ 전체화면'; }
-  $('introStart').addEventListener('click',start);
-  $('introBack').addEventListener('click',exit);
-  $('playExit').addEventListener('click',exit);
-  fsBtn.addEventListener('click',()=>FS.active()?FS.off():FS.on());
-  document.addEventListener('fullscreenchange',syncFs);
-  document.addEventListener('webkitfullscreenchange',syncFs);
-  return {open,exit};
-})();
-
-/* ============================================================
-   MANITTO CARD DRAW
-   ============================================================ */
-(function(){
-  const N=MEMBERS.length;
-  const $=id=>document.getElementById(id);
-  const grid=$('cardGrid'), progress=$('progress');
-  const revealModal=$('revealModal'), revealWho=$('revealWho'), revealName=$('revealName'), revealTag=$('revealTag'), revealClose=$('revealClose');
-  const resultsModal=$('resultsModal'), resultsGrid=$('resultsGrid'), toggleBlurBtn=$('toggleBlurBtn');
-
-  let assignment=[];      // assignment[i] = index of i's manitto
-  let drawn=new Set();
-  let revealing=false;
-
-  function shuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-  function derangement(n){
-    for(let t=0;t<600;t++){ const p=shuffleArr([...Array(n).keys()]); if(p.every((v,i)=>v!==i)) return p; }
-    return [...Array(n).keys()].map(i=>(i+1)%n);
-  }
-  function newAssignment(){ assignment=derangement(N); drawn=new Set(); }
-
-  function renderCards(){
-    grid.innerHTML='';
-    MEMBERS.forEach((name,i)=>{
-      const c=document.createElement('button');
-      c.className='mcard'+(drawn.has(i)?' done':'');
-      c.innerHTML=
-        '<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
-        '<span class="check">✓</span>'+
-        '<span class="ic">'+(drawn.has(i)?'🎉':ICONS[i%ICONS.length])+'</span>'+
-        '<span class="nick">'+name+'</span>'+
-        '<span class="act">'+(drawn.has(i)?'뽑기 완료 · 다시 보기':'내 마니또 뽑기 →')+'</span>';
-      c.addEventListener('click',()=>openReveal(i));
-      grid.appendChild(c);
-    });
-    progress.innerHTML='뽑기 진행 <b>'+drawn.size+'</b> / '+N+' 명';
-  }
-
-  function openReveal(i){
-    if(revealing) return;
-    const me=MEMBERS[i], target=MEMBERS[assignment[i]];
-    revealWho.innerHTML='<em>'+me+'</em> 님의 마니또는...';
-    revealTag.innerHTML='';
-    revealModal.hidden=false;
-    if(drawn.has(i)){
-      revealName.textContent=target; revealName.className='reveal-name settle';
-      revealTag.innerHTML='이미 뽑았어요 · <b>'+me+'</b> → <b>'+target+'</b>';
-      return;
-    }
-    revealing=true; revealClose.disabled=true;
-    revealName.className='reveal-name spin'; revealName.textContent='???';
-    let t=0; const total=16;
-    const iv=setInterval(()=>{
-      let r; do{ r=Math.floor(Math.random()*N); }while(r===i);
-      revealName.textContent=MEMBERS[r];
-      if(++t>=total){
-        clearInterval(iv);
-        revealName.textContent=target; revealName.className='reveal-name settle';
-        drawn.add(i); revealing=false; revealClose.disabled=false;
-        burst(); renderCards();
-      }
-    },70);
-  }
-  revealClose.addEventListener('click',()=>{ if(!revealing) revealModal.hidden=true; });
-  revealModal.addEventListener('click',e=>{ if(e.target===revealModal && !revealing) revealModal.hidden=true; });
-
-  function buildResults(){
-    resultsGrid.innerHTML='';
-    MEMBERS.forEach((name,i)=>{
-      const row=document.createElement('div'); row.className='rrow';
-      row.innerHTML='<span class="rf">'+name+'</span><span class="ra">→</span><span class="rt">'+MEMBERS[assignment[i]]+'</span>';
-      resultsGrid.appendChild(row);
-    });
-    toggleBlurBtn.textContent='👁 전체 공개';
-  }
-  $('resultsBtn').addEventListener('click',()=>{ buildResults(); resultsModal.hidden=false; });
-  $('resultsClose').addEventListener('click',()=>resultsModal.hidden=true);
-  resultsModal.addEventListener('click',e=>{ if(e.target===resultsModal) resultsModal.hidden=true; });
-  toggleBlurBtn.addEventListener('click',()=>{
-    const all=[...resultsGrid.querySelectorAll('.rt')];
-    const showAll=!all.every(x=>x.classList.contains('show'));
-    all.forEach(x=>x.classList.toggle('show',showAll));
-    toggleBlurBtn.textContent=showAll?'🙈 다시 가리기':'👁 전체 공개';
-  });
-
-  $('resetBtn').addEventListener('click',()=>{
-    if(revealing) return;
-    if(!confirm('매칭을 새로 섞고 모든 뽑기 기록을 초기화할까요?')) return;
-    newAssignment(); renderCards();
-    revealModal.hidden=true; resultsModal.hidden=true;
-  });
-
-  /* confetti */
-  const cv=$('confetti'), ctx=cv.getContext('2d');
-  function burst(){
-    cv.style.display='block'; cv.width=1920; cv.height=1080;
-    const P=[];
-    for(let i=0;i<170;i++) P.push({x:960+(Math.random()-.5)*420,y:430,vx:(Math.random()-.5)*15,vy:-(6+Math.random()*11),
-      s:8+Math.random()*10,c:PALETTE[i%PALETTE.length],r:Math.random()*6,vr:(Math.random()-.5)*.4});
-    let t=0;
-    (function frame(){
-      ctx.clearRect(0,0,cv.width,cv.height); let alive=false;
-      for(const p of P){ p.vy+=.34;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr; if(p.y<cv.height+40)alive=true;
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6);ctx.restore(); }
-      t++; if(alive&&t<280) requestAnimationFrame(frame); else cv.style.display='none';
-    })();
-  }
-
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!revealing) revealModal.hidden=true; resultsModal.hidden=true; } });
-
-  newAssignment(); renderCards();
-})();
 </script>
+<script src="beat-track.js"></script>
+<script src="rhythm-core.js"></script>
+<script src="rhythm.js"></script>
+<script src="party-core.js"></script>
+<script src="party-games.js"></script>
 </body>
 </html>
