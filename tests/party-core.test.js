@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const P=require('../party-core.js');
 
-const NAMES=['애빙','파이','희주','린성','텨니921','훈','소마','서양','온도','스토미','오진','조청우','호락'];
+const NAMES=['애빙','파이','희주','린성','텨니921','훈','소마','서엉','온도','스토미','오진','조정우','호락'];
 
 test('팀 짜기: 13명을 5·4·4로, 빠지거나 겹치는 사람 없이',()=>{
   for(let i=0;i<300;i++){
