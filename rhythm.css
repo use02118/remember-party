@@ -71,3 +71,13 @@
 .rg-legend i{font-style:normal;font-size:54px;line-height:1}
 .rg-legend b{font-family:var(--display);font-weight:700;font-size:46px;line-height:1;padding-top:8px}
 .rg-hint em{font-style:normal}
+
+/* 난이도별 점수 안내 */
+.rg-sub b{font-family:var(--display);font-weight:800;color:var(--magenta)}
+.rg-pts{margin-left:auto;font-style:normal;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;white-space:nowrap;
+  background:var(--cream);color:var(--magenta);border-radius:999px;padding:16px 24px 8px;transform:rotate(4deg)}
+.rg-pick-foot b{font-family:var(--display);font-weight:800;font-size:30px;color:var(--magenta)}
+.rg-pick-top{gap:12px;padding:26px 24px 18px}
+.rg-pick-top i{width:62px;height:62px;font-size:36px;flex:none}
+.rg-pick-top b{font-size:56px;white-space:nowrap}
+.rg-pts{font-size:36px;padding:14px 18px 7px}

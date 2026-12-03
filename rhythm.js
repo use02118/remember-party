@@ -132,6 +132,8 @@ const Rhythm=(function(){
     view=v; ui={};
     (v==='play'?renderPlay:renderSelect)();
   }
+  /* 난이도별 성공 점수 — 문제 선택 화면에 안내만 합니다(점수 집계는 진행자가). 숫자는 여기서 바꾸세요 */
+  const POINTS={easy:1,normal:2,hard:3,expert:4};
   const hint=keys=>'<div class="rg-hint">'+keys.map(([k,t])=>'<span><kbd>'+k+'</kbd>'+t+'</span>').join('')+'</div>';
   const wordsHtml=set=>set.words.map(w=>'<span class="rg-w"><i>'+w.emoji+'</i><b>'+w.text+'</b></span>').join('');
 
@@ -143,12 +145,12 @@ const Rhythm=(function(){
     '<div class="rg-view rg-select">'+
       '<header class="rg-head"><h2 class="rg-strip">8박자 단어 리듬 게임</h2>'+
         '<div class="top-actions"><button class="btn sm indigo" data-act="fs">⛶ 전체화면 (F)</button><button class="btn sm cream" data-act="hub">← 게임 목록</button></div></header>'+
-      '<p class="rg-sub">문제를 고르면 바로 시작해요. 박자마다 강조되는 칸의 단어를 소리 내어 말하세요 · 5라운드</p>'+
+      '<p class="rg-sub">문제를 고르면 바로 시작해요 · 5라운드를 끝까지 성공하면 <b>난이도에 따라 점수가 달라요</b> — 어려울수록 높은 점수!</p>'+
       '<div class="rg-picks">'+picks.map((s,i)=>
         '<button class="rg-pick d-'+s.difficulty+'" data-act="pick" data-i="'+i+'">'+
-          '<span class="rg-pick-top"><i>'+(i+1)+'</i><b>'+C.DIFF_LABEL[s.difficulty]+'</b></span>'+
+          '<span class="rg-pick-top"><i>'+(i+1)+'</i><b>'+C.DIFF_LABEL[s.difficulty]+'</b><em class="rg-pts">+'+POINTS[s.difficulty]+'점</em></span>'+
           '<span class="rg-pick-words n'+s.words.length+'">'+wordsHtml(s)+'</span>'+
-          '<span class="rg-pick-foot">단어 '+s.words.length+'개'+(SHOW_TEXT[s.difficulty]?'':' · 카드는 그림만')+'</span>'+
+          '<span class="rg-pick-foot">성공하면 <b>'+POINTS[s.difficulty]+'점</b> · 단어 '+s.words.length+'개'+(SHOW_TEXT[s.difficulty]?'':' · 카드는 그림만')+'</span>'+
         '</button>').join('')+'</div>'+
       hint([['1~4','문제 선택'],['F','전체화면']])+
     '</div>';
