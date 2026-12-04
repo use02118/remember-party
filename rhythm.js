@@ -7,7 +7,7 @@
 const Rhythm=(function(){
   const C=RhythmCore;
   const root=document.getElementById('rhythm');
-  const PREVIEW_SEC=3;   // 어려움·최고: 시작 전 단어 미리보기 시간(초)
+  const PREVIEW_SEC=5;   // 어려움·최고: 시작 전 단어 미리보기 시간(초)
   const ROUNDS=5, PREP=8;                       // 영상과 같은 구성: 라운드마다 준비 8박 + 말하기 8박
   const HAS_TRACK=!!window.RHYTHM_TRACK;
   const SHOW_TEXT={easy:true,normal:true,hard:false,expert:false};   // 어려움·최고는 카드에 그림만
