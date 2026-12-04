@@ -90,3 +90,18 @@
 .rg-pick-mid b{font-family:var(--display);font-weight:800;font-size:190px;line-height:1.05;color:var(--magenta)}
 .rg-pick-mid small{font-size:28px;color:#4b4f8f}
 .rg-pick-foot{font-size:28px}
+
+/* ---------- 1.5 단어 미리보기 (어려움·최고) ---------- */
+.rg-preview{background:var(--orange);color:var(--cream);padding-bottom:70px}
+.rg-preview.d-expert{background:var(--indigo)}
+.rg-pv-top{display:flex;align-items:center;gap:40px;flex:none}
+.rg-pv-top p{font-family:var(--display);font-weight:800;font-size:52px;line-height:1.1;padding-top:10px}
+.rg-pv-words{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:40px 0 36px;min-height:0}
+.rg-pv-card{background:var(--cream);color:var(--ink);border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 14px 0 rgba(43,47,122,.35);animation:rgPop .3s cubic-bezier(.2,1.4,.4,1) both}
+.rg-pv-card:nth-child(2){animation-delay:.06s}.rg-pv-card:nth-child(3){animation-delay:.12s}.rg-pv-card:nth-child(4){animation-delay:.18s}
+.rg-pv-card i{font-style:normal;font-size:250px;line-height:1.15}
+.rg-pv-card b{font-family:var(--display);font-weight:800;font-size:150px;line-height:1}
+.rg-pv-bar{flex:none;height:40px;border-radius:999px;background:rgba(255,240,196,.25);overflow:hidden}
+.rg-pv-bar i{display:block;height:100%;border-radius:999px;background:var(--yellow);transform-origin:left center;animation:rgShrink 3s linear both}
+@keyframes rgShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}

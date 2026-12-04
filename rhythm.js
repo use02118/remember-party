@@ -7,6 +7,7 @@
 const Rhythm=(function(){
   const C=RhythmCore;
   const root=document.getElementById('rhythm');
+  const PREVIEW_SEC=3;   // 어려움·최고: 시작 전 단어 미리보기 시간(초)
   const ROUNDS=5, PREP=8;                       // 영상과 같은 구성: 라운드마다 준비 8박 + 말하기 8박
   const HAS_TRACK=!!window.RHYTHM_TRACK;
   const SHOW_TEXT={easy:true,normal:true,hard:false,expert:false};   // 어려움·최고는 카드에 그림만
@@ -111,6 +112,7 @@ const Rhythm=(function(){
   let picks=[];         // 선택 화면의 문제 4개 (난이도별 1개)
   let used=[];          // 이미 플레이한 묶음 — 같은 난이도에서 다 돌 때까지 다시 안 나온다
   let cur=null;         // 플레이 중인 문제 {set, patterns}
+  let pvTimer=0;        // 단어 미리보기 타이머
   const SYNC='rp-rhythm-sync';
   try{ Beat.nudge=+localStorage.getItem(SYNC)||0; }catch(e){}
   const syncLabel=()=>'싱크 '+(Beat.nudge>0?'+':'')+Beat.nudge+'ms';
@@ -128,9 +130,9 @@ const Rhythm=(function(){
     });
   }
   function show(v){
-    Beat.stop(); cancelAnimationFrame(ui.raf);
+    Beat.stop(); cancelAnimationFrame(ui.raf); clearTimeout(pvTimer);
     view=v; ui={};
-    (v==='play'?renderPlay:renderSelect)();
+    (v==='play'?renderPlay:v==='preview'?renderPreview:renderSelect)();
   }
   /* 난이도별 성공 점수 — 문제 선택 화면에 안내만 합니다(점수 집계는 진행자가). 숫자는 여기서 바꾸세요 */
   const POINTS={easy:1,normal:2,hard:3,expert:4};
@@ -154,6 +156,22 @@ const Rhythm=(function(){
         '</button>').join('')+'</div>'+
       hint([['1~4','난이도 선택'],['F','전체화면']])+
     '</div>';
+  }
+
+  /* ============================================================
+     1.5 단어 미리보기 — 카드에 글자가 안 나오는 난이도(어려움·최고)는
+         시작 전에 PREVIEW_SEC 초 동안 그림과 단어를 크게 보여준다
+     ============================================================ */
+  function renderPreview(){
+    const set=cur.set, diff=set.difficulty;
+    root.innerHTML=
+    '<div class="rg-view rg-preview d-'+diff+'">'+
+      '<div class="rg-pv-top"><h2 class="rg-strip">'+C.DIFF_LABEL[diff]+'</h2><p>이 단어들이 나와요 · 그림을 잘 기억하세요!</p></div>'+
+      '<div class="rg-pv-words">'+set.words.map(w=>'<div class="rg-pv-card"><i>'+w.emoji+'</i><b>'+w.text+'</b></div>').join('')+'</div>'+
+      '<div class="rg-pv-bar"><i style="animation-duration:'+PREVIEW_SEC+'s"></i></div>'+
+      hint([['Enter','바로 시작'],['Esc / Q','난이도 선택으로']])+
+    '</div>';
+    pvTimer=setTimeout(()=>{ if(view==='preview') show('play'); },PREVIEW_SEC*1000);
   }
 
   /* ============================================================
@@ -212,7 +230,8 @@ const Rhythm=(function(){
   function startPlay(i){
     if(!picks[i]) return;
     cur={set:picks[i]};
-    show('play');
+    try{ Beat.ensure(); }catch(e){}                       // 미리보기 뒤에 소리가 막히지 않게, 누른 순간에 오디오를 깨워 둔다
+    show(SHOW_TEXT[cur.set.difficulty]?'play':'preview');
   }
   function endPlay(){
     if(!used.includes(cur.set.id)) used.push(cur.set.id);
@@ -234,6 +253,10 @@ const Rhythm=(function(){
     const k=e.code, d=/^(Digit|Numpad)([1-9])$/.exec(k), num=d?+d[2]-1:-1;   // e.code: 한글 입력 상태에서도 동작
     if(k==='KeyF'){ FS.active()?FS.off():FS.on(); return; }
     if(view==='select'){ if(num>=0&&num<picks.length) startPlay(num); }
+    else if(view==='preview'){
+      if(k==='Enter'||k==='NumpadEnter'||k==='Space'){ e.preventDefault(); show('play'); }
+      else if(k==='Escape'||k==='KeyQ'){ cur=null; show('select'); }
+    }
     else if(view==='play'){
       if(k==='KeyR') show('play');
       else if(k==='Escape'||k==='KeyQ'){ cur=null; show('select'); }
@@ -252,7 +275,7 @@ const Rhythm=(function(){
     roll(); show('select');
   }
   function close(){
-    Beat.stop(); cancelAnimationFrame(ui.raf); ui={}; cur=null;
+    Beat.stop(); cancelAnimationFrame(ui.raf); clearTimeout(pvTimer); ui={}; cur=null; view='select';
     try{ history.replaceState(null,'',location.pathname); }catch(e){}
     go('hub');
   }
