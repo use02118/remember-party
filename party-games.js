@@ -220,7 +220,7 @@ const Party=(function(){
         root.innerHTML='<div class="rg-view pg-quick topic"><span class="pill">주제 '+(s.topic+1)+'</span><h2 class="rg-strip big">'+t.name+'</h2><p class="pg-guide">'+t.guide+'</p>'+
           hint([['Enter','첫 문제'],['Esc','주제 선택으로']])+'</div>';
       }else{
-        const t=TOPICS[s.topic], it=t.items[s.i];
+        const t=TOPICS[s.topic], it=s.items[s.i];
         root.innerHTML='<div class="rg-view pg-quick q'+(s.shown?' shown':'')+'">'+
           '<div class="pg-q-top"><span class="pill">'+t.name+' · '+(s.i+1)+' / '+t.items.length+'</span><button class="btn sm cream" data-act="select">← 주제 선택</button></div>'+
           '<div class="pg-q-body" data-act="next">'+
@@ -239,7 +239,7 @@ const Party=(function(){
       else if(p==='select') return;
       else if(p==='topic'){ s.phase='q'; s.i=0; s.shown=false; }
       else{
-        const t=TOPICS[s.topic], it=t.items[s.i];
+        const t=TOPICS[s.topic], it=s.items[s.i];
         if(it.a&&!s.shown) s.shown=true;
         else if(s.i+1<t.items.length){ s.i++; s.shown=false; }
         else{ if(!s.done.includes(s.topic)) s.done.push(s.topic); s.phase='select'; }
@@ -249,11 +249,11 @@ const Party=(function(){
     function prev(){
       if(s.phase!=='q') return;
       if(s.shown) s.shown=false;
-      else if(s.i>0){ s.i--; s.shown=!!TOPICS[s.topic].items[s.i].a; }
+      else if(s.i>0){ s.i--; s.shown=!!s.items[s.i].a; }
       else s.phase='topic';
       render();
     }
-    function pick(i){ if(s.phase==='select'&&TOPICS[i]){ s.topic=i; s.phase='topic'; render(); } }
+    function pick(i){ if(s.phase==='select'&&TOPICS[i]){ s.topic=i; s.items=P.shuffle(TOPICS[i].items); s.phase='topic'; render(); } }   // 주제를 고를 때마다 문제 순서를 새로 섞는다
     return {
       fs:true,
       open(){ s=fresh(); render(); },
