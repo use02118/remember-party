@@ -105,3 +105,15 @@
 .rg-pv-bar{flex:none;height:40px;border-radius:999px;background:rgba(255,240,196,.25);overflow:hidden}
 .rg-pv-bar i{display:block;height:100%;border-radius:999px;background:var(--yellow);transform-origin:left center;animation:rgShrink 3s linear both}
 @keyframes rgShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* 난이도 선택 — 3단계(보통·어려움·최고): 난이도는 가운데 크게, 점수는 위에 작게 */
+.rg-picks{grid-template-columns:repeat(3,1fr);gap:40px}
+.rg-pick-top{justify-content:flex-start;gap:16px;padding:22px 30px 14px}
+.rg-pick-top i{width:56px;height:56px;font-size:32px}
+.rg-pick-top b{font-size:40px;padding-top:6px}
+.rg-pick-mid{gap:6px}
+.rg-pick-mid em{font-size:72px}
+.rg-pick-mid b{font-size:180px;line-height:1.1;color:var(--ink)}
+.rg-pick.d-hard .rg-pick-mid b{color:var(--orange-deep)}
+.rg-pick.d-expert .rg-pick-mid b{color:var(--indigo)}
+.rg-pick.d-normal .rg-pick-mid b{color:var(--magenta)}

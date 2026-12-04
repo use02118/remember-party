@@ -6,11 +6,10 @@ const C=require('../rhythm-core.js');
 test('단어 묶음: 18개, 난이도별 개수, 같은 단어는 같은 그림',()=>{
   assert.equal(C.WORD_SETS.length,18);
   const count=d=>C.WORD_SETS.filter(s=>s.difficulty===d).length;
-  assert.deepEqual(C.DIFFS.map(count),[4,4,4,6]);
-  assert.deepEqual(C.DIFFS.map(d=>C.WORD_SETS.find(s=>s.difficulty===d).words.length),[4,4,4,4]);
+  assert.deepEqual(C.DIFFS.map(count),[8,4,6]);
+  assert.deepEqual(C.DIFFS.map(d=>C.WORD_SETS.find(s=>s.difficulty===d).words.length),[4,4,4]);
   const syl=d=>[...new Set(C.WORD_SETS.filter(s=>s.difficulty===d).flatMap(s=>s.words.map(w=>w.text.length)))];
-  assert.deepEqual(syl('easy'),[1]);      // 쉬움: 한 음절
-  assert.deepEqual(syl('normal'),[2]);    // 보통: 두 음절
+  assert.deepEqual(syl('normal'),[1,2]);  // 보통: 한 음절·두 음절 묶음이 섞여 있다
   const seen={};
   for(const s of C.WORD_SETS) for(const w of s.words){
     assert.ok(w.text&&w.emoji);
@@ -60,8 +59,8 @@ test('타임라인: 4 + (준비 + 8) × 세트',()=>{
 
 test('문제 뽑기: 쓴 묶음은 다시 나오지 않는다',()=>{
   const used=[];
-  for(let i=0;i<4;i++){ const s=C.pickWordSet('easy',used); assert.ok(s&&!used.includes(s.id)); used.push(s.id); }
-  assert.equal(C.pickWordSet('easy',used),null);
+  for(let i=0;i<4;i++){ const s=C.pickWordSet('hard',used); assert.ok(s&&!used.includes(s.id)); used.push(s.id); }
+  assert.equal(C.pickWordSet('hard',used),null);
 });
 
 test('5라운드 타임라인: 영상과 같은 4 + 16 × 5 = 84박',()=>{

@@ -7,18 +7,18 @@
   else root.RhythmCore=factory();
 })(typeof self!=='undefined'?self:this,function(){
 
-  const DIFFS=['easy','normal','hard','expert'];
-  const DIFF_LABEL={easy:'쉬움',normal:'보통',hard:'어려움',expert:'최고'};
+  const DIFFS=['normal','hard','expert'];
+  const DIFF_LABEL={normal:'보통',hard:'어려움',expert:'최고'};
   const DEFAULT_BPM={easy:100,normal:110,hard:120,expert:120};
 
   /* ---- 단어 묶음: 여기만 고치면 문제를 추가·교체할 수 있어요 ----
      형식: '단어그림 단어그림 …'  (같은 단어에는 항상 같은 그림) */
   const RAW=[
-    ['easy',  '밥🍚 빵🍞 밤🌰 배🍐'],          // 쉬움: 한 음절 단어 4개
-    ['easy',  '차🚗 책📕 창🪟 초🕯️'],
-    ['easy',  '달🌙 딸👧 탈🎭 닭🐔'],
-    ['easy',  '불🔥 물💧 풀🌿 굴🦪'],
-    ['normal','나비🦋 나무🌳 바지👖 바다🌊'],  // 보통: 두 음절 단어 4개
+    ['normal','밥🍚 빵🍞 밤🌰 배🍐'],          // 보통: 한 음절 단어 4개 (글자도 함께 표시)
+    ['normal','차🚗 책📕 창🪟 초🕯️'],
+    ['normal','달🌙 딸👧 탈🎭 닭🐔'],
+    ['normal','불🔥 물💧 풀🌿 굴🦪'],
+    ['normal','나비🦋 나무🌳 바지👖 바다🌊'],  // 보통: 두 음절 단어 4개 (글자도 함께 표시)
     ['normal','우유🥛 우산☂️ 오이🥒 오리🦆'],
     ['normal','포도🍇 포크🍴 피자🍕 파리🪰'],
     ['normal','모자🧢 모기🦟 과자🍪 감자🥔'],
