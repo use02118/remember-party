@@ -125,6 +125,12 @@ button{font-family:inherit;color:inherit}
 .gcard .go{align-self:flex-start;margin-top:22px}
 
 .top-actions{display:flex;gap:16px;align-items:center}
+
+/* ---- 화면 비율이 16:9 가 아니어도(예: 16:10 노트북) 여백 없이 배경이 꽉 차게 ----
+   내용은 1920×1080 그대로 두고, 각 화면의 배경색과 격자만 무대 바깥까지 넓혀 칠한다 */
+.stage,.screen,.stage .rg-view{overflow:visible}
+.screen::before{inset:-960px}
+.screen::after,.rg-view::after{content:"";position:absolute;inset:-960px;background:inherit;z-index:-1;pointer-events:none}
 </style>
 <link rel="stylesheet" href="rhythm.css">
 <link rel="stylesheet" href="party-games.css">
